@@ -37,8 +37,12 @@ node test/e2e.mjs  # end-to-end test against the preview server; output in test/
 
 ## Deploy
 
+Pushes to `main` deploy automatically through Cloudflare Workers Builds (build: `npm run build`, deploy: `npx wrangler deploy`). Live at https://pdf-tools.fiqq.workers.dev.
+
+Manual deploy:
+
 ```bash
-npm run deploy     # vite build && wrangler deploy
+npm run deploy     # vite build && wrangler deploy (manual)
 ```
 
 Wrangler needs `CLOUDFLARE_API_TOKEN` (permission "Workers Scripts: Edit") and `CLOUDFLARE_ACCOUNT_ID`, or an interactive `wrangler login`.
