@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Static-assets-only Worker: there is no server code, so no file ever
+  // reaches the server. Requests for static assets are free and unlimited
+  // on the Workers Free plan.
+  "name": "pdf-tools",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": true,
+  "observability": { "enabled": false }
+}

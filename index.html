@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Merge PDFs and convert images and documents to PDF. Files are processed on your device and never uploaded." />
+    <meta name="color-scheme" content="light" />
+    <title>PDF Tools: merge and convert, privately</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <h1>PDF Tools</h1>
+        <p class="lede">Merge PDFs and turn images and documents into one PDF.</p>
+      </header>
+
+      <section class="privacy" aria-labelledby="privacy-title">
+        <svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><rect x="4.5" y="10" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <div>
+          <h2 id="privacy-title">Your files never leave your device</h2>
+          <p>Everything happens in your browser. Nothing is uploaded or stored. <a href="#how">How this works</a></p>
+        </div>
+      </section>
+
+      <section class="drop" id="drop" tabindex="0" role="button" aria-describedby="drop-hint">
+        <input type="file" id="picker" multiple hidden />
+        <p class="drop-main"><strong>Choose files</strong> or drop them here</p>
+        <p class="drop-hint" id="drop-hint">PDF, images (JPG, PNG, WebP, HEIC, GIF…), Word, Excel, PowerPoint, CSV, text and HTML</p>
+      </section>
+
+      <section class="list-wrap" id="list-wrap" hidden>
+        <div class="list-head">
+          <span id="count"></span>
+          <button type="button" class="link" id="clear">Clear all</button>
+        </div>
+        <ol class="list" id="list"></ol>
+        <p class="hint">Drag to reorder. Files are combined top to bottom.</p>
+
+        <div class="options">
+          <label>
+            <span>Page size</span>
+            <select id="opt-size">
+              <option value="a4" selected>A4</option>
+              <option value="letter">Letter</option>
+              <option value="fit">Same as image</option>
+            </select>
+          </label>
+          <label>
+            <span>Image margin</span>
+            <select id="opt-margin">
+              <option value="none">None</option>
+              <option value="small" selected>Small</option>
+              <option value="normal">Normal</option>
+            </select>
+          </label>
+          <label class="grow">
+            <span>File name</span>
+            <input type="text" id="opt-name" value="document" spellcheck="false" autocomplete="off" />
+          </label>
+        </div>
+
+        <button type="button" class="primary" id="go">Create PDF</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-title">
+        <h2 id="how-title">How your files are handled</h2>
+        <ul>
+          <li><strong>Processed on your device.</strong> Merging and converting run as JavaScript in your browser. Your files are read from your disk into memory and the finished PDF is saved straight back to your device.</li>
+          <li><strong>Never uploaded, never stored.</strong> This site has no upload endpoint, database or file storage. The server only sends you the files that make up this page. Its security policy also stops the page from sending data anywhere else.</li>
+          <li><strong>Nothing kept after you leave.</strong> No accounts, cookies, analytics or trackers. Closing or reloading the tab clears everything.</li>
+          <li><strong>Runs on Cloudflare's free plan.</strong> The site is hosted on Cloudflare Workers and only serves static files, so it stays within the free plan. Like any website, Cloudflare sees normal request details such as your IP address, but never your files.</li>        </ul>
+
+        <h3>Good to know</h3>
+        <ul>
+          <li>PDFs are merged as they are, with selectable text and links kept.</li>
+          <li>Word, Excel, PowerPoint, text and HTML files are converted as page images, so their text can't be selected. Layout is close to the original but may not match exactly. For a perfect copy, use “Save as PDF” in the original app.</li>
+          <li>Older formats (.doc, .ppt), OpenDocument text and slides (.odt, .odp), RTF and Apple iWork files aren't supported. Save them as .docx, .pptx or PDF first.</li>
+          <li>Password-protected PDFs can't be merged. Remove the password first.</li>
+          <li>Large files depend on your device's memory. Very large spreadsheets are cut off at 2,000 rows per sheet.</li>
+        </ul>
+      </section>
+
+      <footer class="foot">No uploads · No storage · No tracking</footer>
+    </main>
+
+    <div id="stage" aria-hidden="true"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
