@@ -186,7 +186,31 @@ button { font: inherit; }
 .how li { margin: 6px 0; }
 .how li strong { color: var(--ink); font-weight: 600; }
 
-.foot { margin-top: 36px; text-align: center; font-size: 0.8rem; color: var(--muted); }
+.foot {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.foot p { margin: 0; }
+.foot-tag { font-size: 0.78rem; margin-bottom: 10px !important; }
+.foot-contact { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.gh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  transition: border-color 0.15s, background 0.15s;
+}
+.gh:hover { border-color: var(--ink); background: var(--soft); color: var(--ink); }
+.gh svg { width: 16px; height: 16px; }
 
 /* Off-screen area where documents are laid out before being captured */
 #stage {
